@@ -56,7 +56,13 @@ export async function synchronize(owner, force = false) {
         command.status = 'synchronized'; command.result = result;
       } catch (error) {
         const status = error.response?.status;
-        command.status = status === 409 || status === 422 || status === 403 ? 'conflict' : status === 401 ? 'sign_in_required' : 'pending';
+        if (status === 409 || status === 422 || status === 403) {
+          command.status = 'conflict';
+        } else if (status === 401) {
+          command.status = 'sign_in_required';
+        } else {
+          command.status = 'pending';
+        }
         command.attempts += 1;
         command.nextAttemptAt = Date.now() + Math.min(3600000, 2000 * 2 ** Math.min(command.attempts, 10));
         command.error = status ? `HTTP ${status}` : 'Connection unavailable';
