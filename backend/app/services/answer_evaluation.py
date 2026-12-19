@@ -1,8 +1,9 @@
 from fractions import Fraction
 import re
 
+# A fraction after "denominator of" is the subject of a question, not a target.
 DENOMINATOR_PATTERN = re.compile(
-    r"denominator(?:\s+of)?\s+(\d+)", re.IGNORECASE
+    r"denominator(?:\s+of)?\s+(\d+)\b(?!\s*/)", re.IGNORECASE
 )
 FRACTION_PATTERN = re.compile(r"^([+-]?\d+)\s*/\s*([+-]?\d+)$")
 
