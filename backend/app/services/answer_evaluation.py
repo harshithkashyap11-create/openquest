@@ -56,7 +56,8 @@ def answers_match(
     if actual_text == expected_text:
         return True
     try:
-        actual_fraction = Fraction(actual_text.replace(" ", ""))
+        normalized_answer = re.sub(r"\s*/\s*", "/", actual_text)
+        actual_fraction = Fraction(normalized_answer)
         expected_fraction = Fraction(expected_text.replace(" ", ""))
     except (ValueError, ZeroDivisionError):
         return False

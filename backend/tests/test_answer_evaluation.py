@@ -19,3 +19,19 @@ def test_explicit_denominator_instructions_remain_enforced():
         assert answers_match("4/12", "1/3", question_text=question)
         assert not answers_match("1/3", "1/3", question_text=question)
         assert not answers_match("8/24", "1/3", question_text=question)
+
+
+def test_numeric_comparison_does_not_join_separated_digits():
+    for answer, expected in [
+        ("1 2", "12"),
+        ("1 / 2 0", "1/20"),
+        ("0 .5", "0.5"),
+    ]:
+        assert not answers_match(answer, expected)
+
+
+def test_numeric_comparison_allows_spacing_around_fraction_separator():
+    for answer in [" 2 / 4 ", "2/ 4", "2 /4", "2\t/\t4"]:
+        assert answers_match(answer, "1/2")
+    assert answers_match(" 0.5 ", "1/2")
+    assert answers_match("1.2", "6/5")
