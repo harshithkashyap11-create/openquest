@@ -303,6 +303,12 @@ test('student practice, completion and reassessment keep real scores and answers
   await enter(page, s);
   await page.goto(`/student/interventions/${assignment.assignment_id}`);
   await page.getByRole('tab', { name: 'Try it', exact: true }).click();
+  const practicePanel = page.getByRole('tabpanel');
+  await page.getByRole('tab', { name: 'Try it', exact: true }).focus();
+  await page.keyboard.press('Tab');
+  await expect(practicePanel).toBeFocused();
+  await expect(practicePanel).toHaveAccessibleName('Try it');
+
   const input = page.locator('input[id^="practice-"]');
   const next = page.getByRole('button', { name: 'Next question', exact: true });
   if (await input.isEnabled()) {

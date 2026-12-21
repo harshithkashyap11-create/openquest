@@ -44,6 +44,7 @@ export default function Tabs({ items, value, onChange, label, children }) {
       <div
         id={`${id}-panel`}
         role="tabpanel"
+        tabIndex={0}
         aria-labelledby={`${id}-${value}`}
       >
         {children}
