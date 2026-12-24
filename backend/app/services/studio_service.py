@@ -215,11 +215,14 @@ def work_pdf(db, w):
         media = w.media.get(q['id'], {})
         if media.get('transcript'): para('Transcript: ' + media['transcript'])
         if media.get('strokes'):
-            from reportlab.graphics.shapes import Drawing, PolyLine
+            from reportlab.graphics.shapes import Circle, Drawing, PolyLine
             drawing = Drawing(440, 185)
             for stroke in media['strokes']:
                 if len(stroke) >= 2:
                     drawing.add(PolyLine([v for x, y in stroke for v in (x * 0.55, 185 - y * 0.55)]))
+                elif len(stroke) == 1:
+                    x, y = stroke[0]
+                    drawing.add(Circle(x * 0.55, 185 - y * 0.55, 0.825, strokeColor=None))
             flow.append(drawing)
         if media.get('audio'): para('An audio recording is retained with this work in Classroom Studio.')
         for message in w.conversations.get(q['id'], []): para(f'{message["role"]}: {message["content"]}')

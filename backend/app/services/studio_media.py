@@ -11,6 +11,9 @@ def media_parts(media):
         for stroke in media['strokes']:
             if len(stroke) >= 2:
                 draw.line([tuple(point) for point in stroke], fill='#164e47', width=3)
+            elif len(stroke) == 1:
+                x, y = stroke[0]
+                draw.ellipse((x - 1, y - 1, x + 1, y + 1), fill='#164e47')
         out = io.BytesIO(); image.save(out, format='PNG')
         parts.append({'mimeType': 'image/png', 'data': base64.b64encode(out.getvalue()).decode()})
     if media.get('audio'):
