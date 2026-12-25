@@ -130,8 +130,8 @@ docker compose --env-file .env.example up -d db
 python3.12 -m venv backend/.venv
 backend/.venv/bin/pip install -r backend/requirements.txt
 cd backend
-DATABASE_URL='postgresql+psycopg://classpulse:change-me-before-deploy@localhost:5433/classpulse' alembic upgrade head
-DATABASE_URL='postgresql+psycopg://classpulse:change-me-before-deploy@localhost:5433/classpulse' uvicorn app.main:app --reload
+DATABASE_URL='postgresql+psycopg://classpulse:change-me-before-deploy@localhost:5433/classpulse' .venv/bin/python -m alembic upgrade head
+DATABASE_URL='postgresql+psycopg://classpulse:change-me-before-deploy@localhost:5433/classpulse' .venv/bin/python -m uvicorn app.main:app --reload
 ```
 
 Set `DATABASE_URL` from your environment rather than using the sample values when your local database uses different credentials.
@@ -139,9 +139,9 @@ Set `DATABASE_URL` from your environment rather than using the sample values whe
 For an isolated SQLite demo, run these commands from `backend/`:
 
 ```bash
-python -m alembic upgrade head
-python -m scripts.import_synthetic_dataset --include-multisubject
-python -m uvicorn app.main:app --reload
+.venv/bin/python -m alembic upgrade head
+.venv/bin/python -m scripts.import_synthetic_dataset --include-multisubject
+.venv/bin/python -m uvicorn app.main:app --reload
 ```
 
 These commands use the repository-root `.env`; the default SQLite database is

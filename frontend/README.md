@@ -1,16 +1,51 @@
-# React + Vite
+# ClassPulse AI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React/Vite client for the ClassPulse AI teacher and student workflows.
+See the [project README](../README.md) for backend setup and demo data.
 
-Currently, two official plugins are available:
+## Start development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Install Node.js and npm, and start the backend using the project README.
+Run the following from `frontend/`:
 
-## React Compiler
+```bash
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the local URL printed by Vite (usually `http://localhost:5173`).
+The development server forwards `/api` requests to
+`http://127.0.0.1:8000` by default.
 
-## Expanding the Oxlint configuration
+To use a different backend, set its origin when starting Vite:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+CLASS_PULSE_BACKEND_URL=http://127.0.0.1:8001 npm run dev
+```
+
+Optional local settings can also go in `frontend/.env`; use
+[`.env.example`](.env.example) as a reference. Leave `VITE_API_BASE_URL`
+empty to use the proxy, or set it for direct browser access to an API.
+Keep provider keys in the repository-root backend environment file.
+Never put secrets in `VITE_*` variables, which are exposed to the browser.
+
+## Checks and production preview
+
+Run from `frontend/`:
+
+```bash
+npm run test:unit
+npm run lint
+npm run i18n:check
+npm run build
+npm run preview
+```
+
+Preview serves the built frontend and uses the same API proxy configuration.
+Start the backend separately; building or previewing the frontend does not
+start the API.
+
+Browser acceptance tests use Playwright and start a separate Python test API.
+Follow the [project test instructions](../README.md#tests) and
+[quiz demo guide](../docs/quiz_learning_loop.md) for backend preparation
+before running `npm run test:e2e`.

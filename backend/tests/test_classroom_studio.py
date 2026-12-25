@@ -230,11 +230,12 @@ def test_invalid_choice_is_rejected_without_consuming_attempt(studio_env):
 def test_drawing_is_rendered_as_a_png_for_multimodal_feedback():
     from app.services.studio_media import media_parts
     from PIL import Image
-    parts = media_parts({'strokes': [[[10, 10], [120, 100]]]})
+    parts = media_parts({'strokes': [[], [[10, 10], [120, 100]], [[25, 30]]]})
     assert parts[0]['mimeType'] == 'image/png'
     image = Image.open(io.BytesIO(base64.b64decode(parts[0]['data'])))
     assert image.size == (800, 320)
     assert image.getpixel((60, 51)) != (255, 255, 255)
+    assert image.getpixel((25, 30)) == (22, 78, 71)
 
 
 def test_teacher_authored_bank_questions_persist_and_can_be_searched(studio_env):
