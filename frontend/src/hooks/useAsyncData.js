@@ -37,17 +37,19 @@ export default function useAsyncData(loader, key = '') {
   useEffect(() => {
     let active = true;
     const currentRequest = ++requestId.current;
-    loader()
-      .then((data) => {
+    async function loadInitialData() {
+      try {
+        const data = await loader();
         if (active && currentRequest === requestId.current) {
           setResult({ key, data, loading: false, error: null });
         }
-      })
-      .catch((error) => {
+      } catch (error) {
         if (active && currentRequest === requestId.current) {
           setResult({ key, data: null, loading: false, error });
         }
-      });
+      }
+    }
+    void loadInitialData();
     return () => {
       active = false;
       requestId.current += 1;
