@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import EffectsContext from './effectsContext';
-import { readCapabilities } from '../hooks/useLiteEffects';
+import { getNetworkConnection, readCapabilities } from '../hooks/useLiteEffects';
 const choices = ['auto', 'lite', 'full'];
 const key = 'classpulse-effects';
 function readPreference() {
@@ -23,10 +23,7 @@ export default function EffectsProvider({ children }) {
   }, [lite]);
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const connection =
-      navigator.connection ??
-      navigator.mozConnection ??
-      navigator.webkitConnection;
+    const connection = getNetworkConnection();
     const update = () => setCapabilities(readCapabilities());
     const storage = (e) => {
       if (e.key === key) setValue(readPreference());
