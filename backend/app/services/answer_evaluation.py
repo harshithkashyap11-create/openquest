@@ -1,8 +1,9 @@
 from fractions import Fraction
 import re
 
+# A fraction after "denominator of" is the subject of a question, not a target.
 DENOMINATOR_PATTERN = re.compile(
-    r"denominator(?:\s+of)?\s+(\d+)", re.IGNORECASE
+    r"denominator(?:\s+of)?\s+(\d+)\b(?!\s*/)", re.IGNORECASE
 )
 FRACTION_PATTERN = re.compile(r"^([+-]?\d+)\s*/\s*([+-]?\d+)$")
 
@@ -55,7 +56,8 @@ def answers_match(
     if actual_text == expected_text:
         return True
     try:
-        actual_fraction = Fraction(actual_text.replace(" ", ""))
+        normalized_answer = re.sub(r"\s*/\s*", "/", actual_text)
+        actual_fraction = Fraction(normalized_answer)
         expected_fraction = Fraction(expected_text.replace(" ", ""))
     except (ValueError, ZeroDivisionError):
         return False

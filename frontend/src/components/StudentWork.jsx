@@ -15,8 +15,13 @@ export default function StudentWork({ studentId }) {
       api.get(`/students/${studentId}/studio/activities`).then(response => response.data),
       api.get(`/students/${studentId}/inclusive/lessons`).then(response => response.data),
     ]);
-    const values = results.map(result => result.status === 'fulfilled' ? result.value : []);
-    return { items: buildStudentWork({ quizzes: values[0], activities: values[1], lessons: values[2] }), unavailable: results.some(result => result.status === 'rejected') };
+    const [quizzes, activities, lessons] = results.map((result) =>
+      result.status === 'fulfilled' ? result.value : [],
+    );
+    return {
+      items: buildStudentWork({ quizzes, activities, lessons }),
+      unavailable: results.some((result) => result.status === 'rejected'),
+    };
   }, [studentId]);
   const { data, loading, refreshing, reload } = useAsyncData(load, studentId);
   return <section className="panel" aria-labelledby="student-work-title">

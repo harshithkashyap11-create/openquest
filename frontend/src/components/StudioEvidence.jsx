@@ -9,7 +9,15 @@ export function Drawing({ strokes = [], onChange }) {
   useEffect(() => {
     const c = canvas.current; const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height); ctx.strokeStyle = '#164e47'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.fillStyle = ctx.strokeStyle;
     for (const stroke of strokes) {
+      if (stroke.length === 1) {
+        const [[x, y]] = stroke;
+        ctx.beginPath();
+        ctx.arc(x, y, ctx.lineWidth / 2, 0, 2 * Math.PI);
+        ctx.fill();
+        continue;
+      }
       ctx.beginPath(); stroke.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
     }
   }, [strokes]);

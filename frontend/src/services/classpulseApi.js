@@ -43,17 +43,14 @@ export async function getDiagnosisSummary(classId) {
 
 export async function getClassDiagnoses(classId) {
   const pageSize = 100;
-  const collected = [];
-  let offset = 0;
-  while (true) {
-    const page = (
-      await api.get(`/classes/${classId}/diagnoses`, {
-        params: { limit: pageSize, offset },
-      })
-    ).data;
-    collected.push(...page);
-    if (page.length < pageSize) return collected;
-    offset += pageSize;
+  const diagnoses = [];
+  for (let offset = 0; ; offset += pageSize) {
+    const { data: page } = await api.get(`/classes/${classId}/diagnoses`, {
+      params: { limit: pageSize, offset },
+    });
+    diagnoses.push(...page);
+    // A full page may be followed by an empty page when the total is a multiple of pageSize.
+    if (page.length < pageSize) return diagnoses;
   }
 }
 

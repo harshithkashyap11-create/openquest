@@ -65,20 +65,6 @@ export function getStudentConfig(studentId) {
   return { headers: { 'X-Student-ID': studentId } };
 }
 
-export function getErrorMessage(error, fallback = 'Something went wrong.') {
-  const detail = error?.response?.data?.detail;
-  if (typeof detail === 'string') return detail;
-  if (detail?.message) return detail.message;
-  if (Array.isArray(detail)) {
-    return detail.map((item) => item.msg).filter(Boolean).join(' ');
-  }
-  if (error?.code === 'ECONNABORTED') {
-    return 'The server took too long to respond. Try again.';
-  }
-  if (!error?.response) {
-    return 'Cannot reach ClassPulse. Check that the backend is running.';
-  }
-  return fallback;
-}
+export { getErrorMessage } from './errorMessages';
 
 export default api;

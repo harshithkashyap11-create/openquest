@@ -3,7 +3,42 @@ import api from './api';
 export const questionKinds = ['choice', 'multiple_select', 'true_false', 'numeric', 'short_answer', 'writing', 'matching', 'categorize'];
 
 export function newQuestion(kind = 'choice') {
-  return { id: crypto.randomUUID(), kind, text: '', options: ['choice', 'multiple_select', 'true_false'].includes(kind) ? kind === 'true_false' ? ['True', 'False'] : ['', '', '', ''] : ['matching', 'categorize'].includes(kind) ? ['Group 1', 'Group 2'] : [], items: [], answer: kind === 'multiple_select' ? [0] : ['choice', 'true_false'].includes(kind) ? 0 : ['matching', 'categorize'].includes(kind) ? {} : kind === 'writing' ? null : '', explanation: '', hint: '', standard: '', points: 1, distractors: {} };
+  let options = [];
+  let answer = '';
+
+  switch (kind) {
+    case 'choice':
+    case 'multiple_select':
+      options = ['', '', '', ''];
+      answer = kind === 'multiple_select' ? [0] : 0;
+      break;
+    case 'true_false':
+      options = ['True', 'False'];
+      answer = 0;
+      break;
+    case 'matching':
+    case 'categorize':
+      options = ['Group 1', 'Group 2'];
+      answer = {};
+      break;
+    case 'writing':
+      answer = null;
+      break;
+  }
+
+  return {
+    id: crypto.randomUUID(),
+    kind,
+    text: '',
+    options,
+    items: [],
+    answer,
+    explanation: '',
+    hint: '',
+    standard: '',
+    points: 1,
+    distractors: {},
+  };
 }
 
 export async function downloadFile(url, name) {

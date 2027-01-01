@@ -5,16 +5,13 @@ const teacherConfig = (classId) => ({
 });
 export const listQuizzes = async (classId) =>
   (await api.get(`/classes/${classId}/quizzes`, teacherConfig(classId))).data;
-export const saveQuiz = async (classId, quizId, payload) =>
-  (
-    await (quizId
-      ? api.patch(`/quizzes/${quizId}`, payload, teacherConfig(classId))
-      : api.post(
-          `/classes/${classId}/quizzes`,
-          payload,
-          teacherConfig(classId),
-        ))
-  ).data;
+export const saveQuiz = async (classId, quizId, payload) => {
+  const config = teacherConfig(classId);
+  const response = quizId
+    ? await api.patch(`/quizzes/${quizId}`, payload, config)
+    : await api.post(`/classes/${classId}/quizzes`, payload, config);
+  return response.data;
+};
 export const publishQuiz = async (classId, quizId) =>
   (await api.post(`/quizzes/${quizId}/publish`, {}, teacherConfig(classId)))
     .data;

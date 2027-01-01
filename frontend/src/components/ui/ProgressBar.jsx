@@ -7,10 +7,11 @@ export default function ProgressBar({
   max = 100,
   animated = false,
 }) {
-  const ratio =
-    Number.isFinite(value) && max > 0
-      ? Math.min(1, Math.max(0, value / max))
+  const boundedValue =
+    Number.isFinite(value) && Number.isFinite(max) && max > 0
+      ? Math.min(max, Math.max(0, value))
       : null;
+  const ratio = boundedValue === null ? null : boundedValue / max;
   const bar = useRef(null);
   const seen = useRef(false);
   const { lite } = useLiteEffects();
@@ -32,7 +33,7 @@ export default function ProgressBar({
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={max}
-      aria-valuenow={value}
+      aria-valuenow={boundedValue}
     >
       <span ref={bar} style={{ transform: `scaleX(${ratio})` }} />
     </div>
